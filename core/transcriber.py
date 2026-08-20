@@ -1,13 +1,14 @@
 import whisper
 import os
 
-WHISPER_MODEl=os.getenv("WHISPER_MODEL","small")
-_modle=None
+WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
+_model=None
+
 def load_model():
     global _model
     if _model is None:
-        print(f"loading model ..")
-        _modle=whisper.load_model(WHISPER_MODEL)
+        print("loading model ..")
+        _model=whisper.load_model(WHISPER_MODEL)
         print("whisper model loaded successfully")
     return _model
 
@@ -21,9 +22,9 @@ def transcribe_chunk(chunk_path:str, translate: bool=False)->str:
 def transcribe_all(chunks:list, translate:bool=False)->str:
     full_transcript=""
     for i, chunk in enumerate(chunks):
-        print("Transcribing chunk {i+1}")
+        print(f"Transcribing chunk {i+1}")
         text=transcribe_chunk(chunk, translate=translate)
-        full_transcript+=text+""
+        full_transcript += text + " "
     print("Transcription completed")
     return full_transcript
 
